@@ -8,7 +8,7 @@
     "userInterfaceStyle": "automatic",
     "ios": {
       "supportsTablet": true,
-      "bundleIdentifier": "com.example.clfc02practice"
+      "bundleIdentifier": "com.prosenjit.clfc02practice"
     },
     "android": {
       "adaptiveIcon": {
@@ -18,14 +18,9 @@
         "monochromeImage": "./assets/android-icon-monochrome.png"
       },
       "predictiveBackGestureEnabled": false,
-      "package": "com.example.clfc02practice"
+      "package": "com.prosenjit.clfc02practice"
     },
-    "plugins": [
-      "expo-router",
-      "expo-sqlite",
-      "expo-status-bar",
-      "expo-font"
-    ],
+    "plugins": ["expo-router", "expo-sqlite", "expo-status-bar", "expo-font"],
     "scheme": "clfc02practice",
     "extra": {
       "router": {
