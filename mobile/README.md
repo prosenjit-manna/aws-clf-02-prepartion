@@ -74,7 +74,7 @@ npx expo prebuild --clean
 
 Edit `app.json`:
 
-1. **App ID:** replace `com.example.clfc02practice` with your own, such as `com.yourname.clfc02`, in both `ios.bundleIdentifier` and `android.package`. Do this before sharing. Phones treat a new ID as a different app, with empty results.
+1. **App ID:** this is `com.prosenjit.clfc02practice`, set in `ios.bundleIdentifier` and `android.package`. Don't change it after sharing the app. Phones treat a new ID as a different app, with empty results.
 2. **Version:** for each new release, raise `version`, and also `android.versionCode` and `ios.buildNumber`. Add the last two if they are missing:
 
 ```json
@@ -144,6 +144,18 @@ cd android
 ```
 
 The APK is at `android/app/build/outputs/apk/release/app-release.apk`.
+
+For a faster build and a smaller file (about 33 MB), build only for 64-bit ARM, which nearly all current Android phones use:
+
+```bash
+./gradlew app:assembleRelease -PreactNativeArchitectures=arm64-v8a
+```
+
+To check which key signed it, run this from the `android` folder. `CN=Android Debug` means step 3 was missed.
+
+```bash
+$ANDROID_HOME/build-tools/36.0.0/apksigner verify --print-certs app/build/outputs/apk/release/app-release.apk
+```
 
 ### 5. Share it
 
