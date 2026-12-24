@@ -133,20 +133,26 @@ export function Choices<T extends string | number | null>({
   );
 }
 
-/** iOS insets scroll content for the status bar and tab bar itself; Android needs the top added. */
-export function useListInsets() {
+/**
+ * Styles for a scrolling tab. iOS insets the content for the status bar and tab bar itself.
+ * Android needs the list to start below the status bar, or text would scroll behind it.
+ */
+export function useTabStyles() {
+  const colors = useColors();
   const { top } = useSafeAreaInsets();
-  return { paddingTop: (Platform.OS === "ios" ? 0 : top) + 16, paddingBottom: 32, paddingHorizontal: 16 };
+  return {
+    list: { flex: 1, backgroundColor: colors.page, marginTop: Platform.OS === "ios" ? 0 : top },
+    content: { paddingTop: 16, paddingBottom: 32, paddingHorizontal: 16 },
+  };
 }
 
 export function TabScreen({ title, children }: { title: string; children: ReactNode }) {
-  const colors = useColors();
-  const insets = useListInsets();
+  const styles = useTabStyles();
   return (
     <ScrollView
-      style={{ flex: 1, backgroundColor: colors.page }}
+      style={styles.list}
       contentInsetAdjustmentBehavior="automatic"
-      contentContainerStyle={[insets, { gap: 24 }]}
+      contentContainerStyle={[styles.content, { gap: 24 }]}
     >
       <Txt kind="title">{title}</Txt>
       {children}

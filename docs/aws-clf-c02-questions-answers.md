@@ -4655,7 +4655,9 @@ _Sources: kananinirav exam 15 (Q41)_
 
 <details><summary>Show answer</summary>
 
-**Answer: D. User and access management**
+**Answer: A. Security management of data center**
+
+> **Source answer adjusted.** The source marks D. AWS lists "Physical and Environmental controls" as the ones customers fully inherit; managing users and access is a customer task. <https://aws.amazon.com/compliance/shared-responsibility-model/>
 
 Explanation: <https://aws.amazon.com/compliance/shared-responsibility-model/>
 
@@ -16398,6 +16400,7 @@ The sources gave different or inconsistent answers here. The answer shown is the
 | 214. How does AWS help customers achieve compliance in the cloud? | C | Open |
 | 231. Which task is AWS responsible for in the shared responsibility model for security and compliance? | C | Settled |
 | 248. The user is fully responsible for which action when running workloads on AWS? | B | Settled |
+| 276. As part of the AWS shared responsibility model, which of the following operational controls do users fully inherit from AWS? | A | Settled |
 | 442. What are AWS shared controls? | C | Settled |
 | 468. Which of the following services can be used to monitor the HTTP and HTTPS requests that are forwarded to Amazon CloudFront? | A | Settled |
 | 540. Which AWS service allows companies to connect an Amazon VPC to an on-premises data center? (Select TWO) | A, D | Settled |

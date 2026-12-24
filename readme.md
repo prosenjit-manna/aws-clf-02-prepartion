@@ -1,8 +1,8 @@
 # AWS Certified Cloud Practitioner
 
-I am preparing for the AWS Certified Cloud Practitioner exam (CLF-C02). This repo has my question bank and a local web app for taking practice exams.
+I am preparing for the AWS Certified Cloud Practitioner exam (CLF-C02). This repo has my question bank and two apps for taking practice exams: a web app and a mobile app with the same features.
 
-## Practice app
+## Web app
 
 Needs Node.js 24.
 
@@ -24,13 +24,26 @@ Open <http://localhost:3000>. `npm run seed` imports the questions into SQLite; 
 
 Built with Next.js and SQLite. There is no login, and results stay on this computer in `web/data/`, which is not committed.
 
+## Mobile app
+
+A React Native (Expo) app for iOS and Android. It works offline and keeps its own results on the phone, separate from the web app.
+
+```bash
+cd mobile
+npm install
+npm start
+```
+
+Press `i` for the iOS simulator or `a` for the Android emulator, or scan the QR code with Expo Go. After editing the question bank, run `npm run questions`.
+
 ## What is in this repo
 
 | Path | Content |
 |---|---|
 | [docs/aws-clf-c02-questions-answers.md](docs/aws-clf-c02-questions-answers.md) | 950 questions with answers, grouped by domain |
-| [docs/exam-app-plan.md](docs/exam-app-plan.md) | Task tracker for the app |
-| [web/](web/) | The practice app |
+| [docs/exam-app-plan.md](docs/exam-app-plan.md) | Task tracker and setup for both apps |
+| [web/](web/) | The web app |
+| [mobile/](mobile/) | The mobile app |
 
 Most questions are community-written, so some answers may be wrong or out of date. The question bank lists the disputed ones in Appendix B.
 

@@ -46,7 +46,19 @@ A box is ticked only once that item works.
 - [x] 7.5 Practice: only wrong or only not attempted questions
 - [x] 7.6 Result review: separate filters for wrong and not attempted
 
+### Phase 8: Mobile app (React Native)
+- [x] 8.1 Expo app in `mobile/` with SQLite on the phone, no login, works offline
+- [x] 8.2 Questions bundled from the same Markdown file and parser as the web app
+- [x] 8.3 Question updates imported on the next start, results kept
+- [x] 8.4 Exam: 65 questions by domain, 90 minutes, auto-submit, flags, resume
+- [x] 8.5 Practice: domain, count and question type, instant feedback
+- [x] 8.6 Favour wrong and not attempted questions
+- [x] 8.7 Result review, submissions, history, and all questions with search and filters
+- [x] 8.8 Checked on an iOS simulator and an Android emulator, in light and dark
+
 ## Setup and run
+
+### Web app
 
 Needs Node.js 24. From the `web` folder:
 
@@ -61,3 +73,17 @@ Open <http://localhost:3000>.
 - **Update the questions:** edit `docs/aws-clf-c02-questions-answers.md`, then run `npm run seed` again. Your results are kept.
 - **Your data:** everything is in `web/data/`, which git ignores. To back it up, stop the app and copy that folder.
 - **Faster version:** run `npm run build`, then `npm start`.
+
+### Mobile app
+
+Needs Node.js 24, plus Xcode (iOS) or Android Studio (Android) for a simulator. From the `mobile` folder:
+
+```bash
+npm install
+npm start
+```
+
+Then press `i` for iOS or `a` for Android, or scan the QR code with the Expo Go app on your phone. Expo Go must support Expo SDK 58.
+
+- **Update the questions:** edit the Markdown file, then run `npm run questions`. The app imports them the next time it starts.
+- **Your data:** it stays on the phone and is separate from the web app. Deleting the app (or Expo Go) deletes it.

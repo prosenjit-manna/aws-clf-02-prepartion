@@ -3,7 +3,7 @@ import { memo, useCallback, useState } from "react";
 import { FlatList, Pressable, TextInput, View } from "react-native";
 import { AnswerOptions } from "@/components/answer-options";
 import { Explanation } from "@/components/explanation";
-import { Card, Choices, Txt, useListInsets } from "@/components/ui";
+import { Card, Choices, Txt, useTabStyles } from "@/components/ui";
 import { DOMAINS, PROGRESS, domainName, toProgress, type Progress } from "@/lib/domains";
 import { countQuestions, listQuestions, type BankQuestion } from "@/lib/queries";
 import { useColors } from "@/lib/theme";
@@ -70,7 +70,7 @@ const QuestionCard = memo(function QuestionCard({
 
 export default function Questions() {
   const colors = useColors();
-  const insets = useListInsets();
+  const styles = useTabStyles();
   const router = useRouter();
   const params = useLocalSearchParams<{ progress?: string }>();
   const [search, setSearch] = useState("");
@@ -103,9 +103,9 @@ export default function Questions() {
 
   return (
     <FlatList
-      style={{ flex: 1, backgroundColor: colors.page }}
+      style={styles.list}
       contentInsetAdjustmentBehavior="automatic"
-      contentContainerStyle={[insets, { gap: 12 }]}
+      contentContainerStyle={[styles.content, { gap: 12 }]}
       keyboardShouldPersistTaps="handled"
       keyboardDismissMode="on-drag"
       data={result.items}

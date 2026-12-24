@@ -1,7 +1,7 @@
 import { Redirect, Stack, useLocalSearchParams, useRouter } from "expo-router";
 import { useEffect, useRef, useState } from "react";
 import { Alert, Modal, Pressable, ScrollView, View, type ScrollViewInstance } from "react-native";
-import { useSafeAreaInsets } from "react-native-safe-area-context";
+import { SafeAreaProvider, SafeAreaView, useSafeAreaInsets } from "react-native-safe-area-context";
 import { AnswerOptions } from "@/components/answer-options";
 import { Explanation } from "@/components/explanation";
 import { Missing } from "@/components/missing";
@@ -295,50 +295,59 @@ function Runner({ attempt }: { attempt: Attempt }) {
         )}
       </View>
 
-      <Modal visible={listOpen} animationType="slide" onRequestClose={() => setListOpen(false)}>
-        <View style={{ flex: 1, backgroundColor: colors.page, paddingTop: insets.top, paddingBottom: insets.bottom }}>
-          <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }}>
-            <Txt kind="heading">All questions</Txt>
-            <Txt kind="small" color="muted">
-              Shaded questions are answered. ⚑ marks flagged ones.
-            </Txt>
-            <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
-              {questions.map((q, i) => (
-                <Pressable
-                  key={q.position}
-                  accessibilityRole="button"
-                  accessibilityLabel={`Question ${i + 1}, ${isDone(q) ? "answered" : "not answered"}${q.flagged ? ", flagged" : ""}`}
-                  accessibilityState={{ selected: i === index }}
-                  onPress={() => goTo(i)}
-                  style={{
-                    width: 52,
-                    height: 48,
-                    alignItems: "center",
-                    justifyContent: "center",
-                    borderRadius: 6,
-                    borderWidth: i === index ? 3 : 1,
-                    borderColor: i === index || isDone(q) ? colors.accent : colors.line,
-                    backgroundColor: isDone(q) ? colors.accentSoft : colors.card,
-                  }}
-                >
-                  <Txt kind="small" style={isDone(q) && { fontWeight: "600" }}>
-                    {i + 1}
-                    {q.flagged && (
-                      <Txt kind="small" color="flag">
-                        {" "}
-                        ⚑
-                      </Txt>
-                    )}
-                  </Txt>
-                </Pressable>
-              ))}
+      <Modal
+        visible={listOpen}
+        animationType="slide"
+        statusBarTranslucent
+        navigationBarTranslucent
+        onRequestClose={() => setListOpen(false)}
+      >
+        {/* A modal is its own window, so it measures its own safe area. */}
+        <SafeAreaProvider>
+          <SafeAreaView style={{ flex: 1, backgroundColor: colors.page }}>
+            <ScrollView contentContainerStyle={{ padding: 16, gap: 16 }}>
+              <Txt kind="heading">All questions</Txt>
+              <Txt kind="small" color="muted">
+                Shaded questions are answered. ⚑ marks flagged ones.
+              </Txt>
+              <View style={{ flexDirection: "row", flexWrap: "wrap", gap: 8 }}>
+                {questions.map((q, i) => (
+                  <Pressable
+                    key={q.position}
+                    accessibilityRole="button"
+                    accessibilityLabel={`Question ${i + 1}, ${isDone(q) ? "answered" : "not answered"}${q.flagged ? ", flagged" : ""}`}
+                    accessibilityState={{ selected: i === index }}
+                    onPress={() => goTo(i)}
+                    style={{
+                      width: 52,
+                      height: 48,
+                      alignItems: "center",
+                      justifyContent: "center",
+                      borderRadius: 6,
+                      borderWidth: i === index ? 3 : 1,
+                      borderColor: i === index || isDone(q) ? colors.accent : colors.line,
+                      backgroundColor: isDone(q) ? colors.accentSoft : colors.card,
+                    }}
+                  >
+                    <Txt kind="small" style={isDone(q) && { fontWeight: "600" }}>
+                      {i + 1}
+                      {q.flagged && (
+                        <Txt kind="small" color="flag">
+                          {" "}
+                          ⚑
+                        </Txt>
+                      )}
+                    </Txt>
+                  </Pressable>
+                ))}
+              </View>
+            </ScrollView>
+            <View style={{ gap: 8, paddingHorizontal: 16, paddingVertical: 10 }}>
+              <Button label="Back to question" onPress={() => setListOpen(false)} />
+              <Button primary label={finishLabel} onPress={confirmSubmit} />
             </View>
-          </ScrollView>
-          <View style={{ gap: 8, paddingHorizontal: 16, paddingVertical: 10 }}>
-            <Button label="Back to question" onPress={() => setListOpen(false)} />
-            <Button primary label={finishLabel} onPress={confirmSubmit} />
-          </View>
-        </View>
+          </SafeAreaView>
+        </SafeAreaProvider>
       </Modal>
     </View>
   );

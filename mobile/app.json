@@ -26,6 +26,16 @@
       "expo-status-bar",
       "expo-font"
     ],
-    "scheme": "clfc02practice"
+    "scheme": "clfc02practice",
+    "extra": {
+      "router": {
+        "asyncRoutes": {
+          "web": true
+        }
+      },
+      "eas": {
+        "projectId": "d8d5499a-338d-44ef-9f8e-70d0a0b8dd80"
+      }
+    }
   }
 }

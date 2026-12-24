@@ -20,7 +20,14 @@ export default function RootLayout() {
         },
       }}
     >
-      <Stack screenOptions={{ headerBackButtonDisplayMode: "minimal" }}>
+      {/* Newer iOS versions make headers see-through, which would cover the status row under them. */}
+      <Stack
+        screenOptions={{
+          headerBackButtonDisplayMode: "minimal",
+          headerTransparent: false,
+          headerStyle: { backgroundColor: colors.card },
+        }}
+      >
         <Stack.Screen name="(tabs)" options={{ headerShown: false, title: "Home" }} />
         <Stack.Screen name="attempts/[id]/index" options={{ title: "" }} />
         <Stack.Screen name="attempts/[id]/result" options={{ title: "Result" }} />
